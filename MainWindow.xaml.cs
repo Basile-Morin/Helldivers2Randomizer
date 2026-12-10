@@ -111,6 +111,21 @@ public partial class MainWindow : Window
     }
 
     private void UpdateOwnedCount() => OwnedCountText.Text = $"{_stratagems.Count(s => s.IsOwned)} stratagème(s) possédé(s) activé(s)";
+
+    private void SetAllOwned(bool owned)
+    {
+        if (ProfileBox.SelectedItem is not Profile profile) return;
+        _loading = true;
+        foreach (var stratagem in _stratagems) stratagem.IsOwned = owned;
+        profile.Owned = owned ? _stratagems.Select(s => s.Name).ToList() : [];
+        _loading = false;
+        UpdateOwnedCount();
+        SaveState();
+    }
+
+    private void SelectAll_Click(object sender, RoutedEventArgs e) => SetAllOwned(true);
+    private void DeselectAll_Click(object sender, RoutedEventArgs e) => SetAllOwned(false);
+
     private void SearchBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e) => _stratagemView?.Refresh();
 
     private void Draw_Click(object sender, RoutedEventArgs e)

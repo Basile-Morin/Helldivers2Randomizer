@@ -8,4 +8,7 @@
     <AssemblyName>HelldiversRandomizer</AssemblyName>
     <RootNamespace>HelldiversRandomizer</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="images.png" />
+  </ItemGroup>
 </Project>

@@ -16,4 +16,4 @@ dotnet publish .\HelldiversRandomizer.csproj -c Release -r win-x64 --self-contai
 
 Les configurations sont enregistrées automatiquement dans `%LOCALAPPDATA%\HelldiversRandomizer\profiles.json`.
 
-Les symboles affichés dans cette version sont des pictogrammes de catégorie, pas les illustrations officielles des stratagèmes. Le projet est prêt à recevoir des images locales, mais celles-ci ne sont pas incluses.
+L'image `images.png` fournie est intégrée comme logo dans l'en-tête et comme icône de la fenêtre. Les symboles affichés à côté des stratagèmes restent des pictogrammes de catégorie, pas leurs illustrations officielles.
