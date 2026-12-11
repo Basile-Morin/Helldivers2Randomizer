@@ -7,8 +7,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>HelldiversRandomizer</AssemblyName>
     <RootNamespace>HelldiversRandomizer</RootNamespace>
+    <Version>0.1.0</Version>
+    <ApplicationIcon>images.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="images.png" />
+    <Resource Include="Images/Stratagems/*.png" />
+    <Resource Include="Fonts/Rajdhani-*.ttf" />
+    <None Update="Fonts/OFL.txt" TargetPath="Rajdhani-OFL.txt" CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
+  <Target Name="GenerateApplicationIcon" BeforeTargets="PrepareForBuild" Inputs="images.png;creer-icone.ps1" Outputs="images.ico">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\creer-icone.ps1&quot;" />
+  </Target>
 </Project>

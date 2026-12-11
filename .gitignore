@@ -1,6 +1,8 @@
 bin/
 obj/
 publish/
+images.ico
 .vs/
+.idea/
 *.user
 *.suo

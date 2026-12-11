@@ -1,0 +1,27 @@
+name: Publier une version Windows
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Générer l’exécutable autonome
+        shell: pwsh
+        run: ./publier-windows.ps1
+      - name: Créer la GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME --verify-tag --notes-from-tag `
+            publish/HelldiversRandomizer.exe publish/Rajdhani-OFL.txt
