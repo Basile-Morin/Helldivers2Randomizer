@@ -22,7 +22,20 @@ Installer le SDK .NET 8, puis lancer `dotnet run` dans ce dossier.
 
 ## Versions et téléchargements
 
-`main` sert au développement et `release/0.1` conserve la version 0.1.0. Les nouveautés sont suivies dans le [changelog](CHANGELOG.md). Les exécutables publiés se téléchargent depuis les [GitHub Releases](https://github.com/Basile-Morin/Helldivers2Randomizer/releases), pas depuis les fichiers de la branche.
+`main` sert au développement. Chaque branche `release/*` contient son `HelldiversRandomizer.exe` à la racine, stocké avec Git LFS. Pour la 0.1.0, il est accessible depuis [`release/0.1`](https://github.com/Basile-Morin/Helldivers2Randomizer/tree/release/0.1) ou les [GitHub Releases](https://github.com/Basile-Morin/Helldivers2Randomizer/releases). Les nouveautés sont suivies dans le [changelog](CHANGELOG.md).
+
+Pour ajouter le binaire d’une prochaine version, exécuter ces commandes depuis sa branche `release/*`, une fois [Git LFS](https://git-lfs.com/) installé :
+
+```powershell
+git lfs install
+.\publier-windows.ps1
+Copy-Item .\publish\HelldiversRandomizer.exe .
+git add HelldiversRandomizer.exe
+git commit -m "Ajouter l’exécutable Windows"
+git push
+```
+
+Ne pas ajouter l’exécutable à `main`.
 
 ## Générer l'exécutable autonome
 

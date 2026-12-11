@@ -6,7 +6,7 @@ Les changements destinés à la prochaine version vont dans « Non publié » ju
 
 ## [0.1.0] — 2026-12-11
 
-- Première version Windows autonome, sans installation de .NET sur le PC cible.
+- Première version Windows autonome, sans installation de .NET sur le PC cible. L’exécutable se trouve dans `release/0.1` et dans la GitHub Release.
 - Catalogue des 95 stratagèmes équipables de Helldivers 2, avec les noms français et les icônes du jeu disponibles hors ligne.
 - Configurations sauvegardées automatiquement, recherche sans accents et sélection groupée des résultats affichés.
 - Tirage de quatre stratagèmes distincts dans l’ordre des emplacements, avec une catégorie par emplacement.
